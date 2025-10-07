@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{box-sizing: border-box;}
+        #calculator{ display: table; margin: 10vh auto; box-shadow: 0 0 10px #333; border-radius: 10px; padding: 30px;}
+        #display, button{width: 50px; height: 50px; border: 1px solid #333; border-radius: 10px ;margin: 5px;}
+        #eq{width: 120px; background-color: orange;}
+        button:active{box-shadow: 0 0 3px #333;}
+        #display{width: 240px; padding: 0 20px; text-align: right;}
+    </style>
+</head>
+<body>
+    <div id="calculator">
+       <div>
+        <input type="text" id="display"/>
+       </div> 
+       <div>
+        <button onclick="clr()">C</button>
+        <button >🢦</button>
+        <button >%</button>
+        <button onclick="show('/')">÷</button>
+       </div>
+       <div>
+        <button onclick="show('7')">7</button>
+        <button onclick="show('8')">8</button>
+        <button onclick="show('9')">9</button>
+        <button onclick="show('*')">x</button>
+       </div>
+         <div>
+        <button onclick="show('4')">4</button>
+        <button onclick="show('5')">5</button>
+        <button onclick="show('6')">6</button>
+        <button onclick="show('-')">-</button>
+       </div>
+         <div>
+        <button onclick="show('1')">1</button>
+        <button onclick="show('2')">2</button>
+        <button onclick="show('3')">3</button>
+        <button onclick="show('+')">+</button>
+       </div>
+         <div>
+        <button onclick="show('0')">0</button>
+        <button onclick="show()" >.</button>
+        <button id="eq" onclick="calc('=')" >=</button>
+       </div>
+    </div>
+
+    <script>
+        let display =  document.getElementById('display')
+        function clr(){
+            display.value = ''
+        }
+          function calc(){
+             display.value = eval(display.value)
+        }
+        function show(x){
+             display.value += x
+        }
+      
+    </script>
+</body>
+</html>-+
